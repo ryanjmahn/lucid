@@ -37,7 +37,8 @@ A map is one JSON file in `public/maps/<id>.json`. The source of truth is [`src/
 | `oa` | URL | no | Open-access PDF or landing page. |
 | `ab` | string | no | Abstract. |
 | `cl` | integer | no | Cluster id. Must match an entry in `clusters`. |
-| `pr` | number | no | Influence inside this map (PageRank). |
+| `pr` | number | no | Influence inside this map (PageRank), scaled 0 to 1 where 1 is the most influential paper. |
+| `ro` | `"f"`, `"b"` or `"r"` | no | Key-paper role: foundational (most influential in the map), bridge (links several groups), or recent and rising (new and cited quickly). About 3% of papers get each role. |
 | `px`, `py` | number | no | Layout position, computed when the map is built so it opens instantly and every visitor sees the same picture. Without them the browser lays the map out live. |
 
 ## `edges[]`

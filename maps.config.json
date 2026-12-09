@@ -1,17 +1,7 @@
 [
-  {
-    "id": "virtual-cell",
-    "title": "Virtual cell and perturbation modeling",
-    "seed": { "kind": "topic", "q": "single-cell perturbation response prediction" }
-  },
-  {
-    "id": "world-models",
-    "title": "World models",
-    "seed": { "kind": "topic", "q": "world models" }
-  },
-  {
-    "id": "medical-image-segmentation",
-    "title": "Medical image segmentation",
-    "seed": { "kind": "topic", "q": "medical image segmentation" }
-  }
+  { "id": "virtual-cell", "title": "Virtual cell and perturbation modeling", "seed": {"kind": "topic", "q": "single-cell perturbation response prediction"} },
+  { "id": "world-models", "title": "World models", "seed": {"kind": "topic", "q": "world models"} },
+  { "id": "medical-image-segmentation", "title": "Medical image segmentation", "seed": {"kind": "topic", "q": "medical image segmentation"} },
+  { "id": "kras-drug-discovery", "title": "KRAS drug discovery", "seed": {"kind": "topic", "q": "KRAS inhibitor"} },
+  { "id": "llm-evaluation", "title": "LLM evaluation and benchmark contamination", "seed": {"kind": "topic", "q": "large language model benchmark contamination"} }
 ]

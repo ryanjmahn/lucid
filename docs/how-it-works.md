@@ -12,6 +12,19 @@ Lucid builds every map the same way, whether it is a prebuilt map made by GitHub
 
 Edges are citations between papers that are both in the map: "A cites B."
 
+## Groups, key papers and layout
+
+These run once when a map is built, so the map opens instantly.
+
+1. **Groups.** The Louvain method splits the map into communities: sets of papers that cite each other more than they cite the rest. Up to 8 of the largest become named groups (one per color); groups under 2% of the map are folded into "Other". The random seed is fixed, so rebuilding a map gives the same groups.
+2. **Group labels.** Each group is named by the two title terms (words or word pairs) that are most common in its titles and rarest in the rest of the map. Words the whole map shares, like the field's own name, don't count. Labels come from title words alone, so some are vague; AI-written summaries come later.
+3. **Influence.** PageRank runs on the citation links: a paper ranks high when papers that rank high cite it. Scores are scaled so the top paper is 1. Papers are drawn bigger the more influential they are in this map.
+4. **Roles.** About 3% of papers get each role, and a paper gets at most one:
+   - **Foundational:** the highest influence.
+   - **Bridges:** at least 10 links, spread as evenly as possible across groups.
+   - **Recent and rising:** from the last 3 years of the map, with the most in-map citations per year since publication.
+5. **Layout.** ForceAtlas2 places linked papers close together. Papers with no links in the map are placed on a ring just outside the rest.
+
 ## Cost
 
 Looking up a single paper is free on OpenAlex. A map from one paper takes about 8 list requests, around $0.001. A topic map with 10 seeds also runs one search and about 10 times as many list requests, around $0.01. A free OpenAlex key allows $1 a day.

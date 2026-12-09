@@ -1,9 +1,18 @@
 import type Graph from 'graphology'
 import type { MapNode } from '../data/schema'
+import { clusterColor } from '../graph/colors'
+import { dark, ROLES } from './shared'
 
-type Props = { node: MapNode; graph: Graph; onClose: () => void }
+type Props = {
+  node: MapNode
+  graph: Graph
+  group?: string // label of the paper's group
+  rank?: number // 1 = most influential in the map
+  isSeed: boolean
+  onClose: () => void
+}
 
-export default function SidePanel({ node, graph, onClose }: Props) {
+export default function SidePanel({ node, graph, group, rank, isSeed, onClose }: Props) {
   const link = node.oa ?? (node.doi && `https://doi.org/${node.doi}`)
   return (
     <aside className="panel" aria-label="Paper details">
@@ -13,7 +22,27 @@ export default function SidePanel({ node, graph, onClose }: Props) {
       <h2>{node.t}</h2>
       <p>{node.a.join(', ')}</p>
       <p className="meta">{[node.y, node.ve].filter(Boolean).join(' · ')}</p>
+      {(group || node.ro || isSeed) && (
+        <p className="tags">
+          {group && (
+            <span>
+              <span className="swatch" style={{ background: clusterColor(node.cl, dark) }} />
+              {group}
+            </span>
+          )}
+          {node.ro && <span>{ROLES[node.ro][0]}</span>}
+          {isSeed && <span>Seed paper</span>}
+        </p>
+      )}
       <dl>
+        {rank !== undefined && (
+          <>
+            <dt>Influence in this map</dt>
+            <dd>
+              #{rank} of {graph.order}
+            </dd>
+          </>
+        )}
         <dt>Citations (all of OpenAlex)</dt>
         <dd>{node.c.toLocaleString()}</dd>
         <dt>Cited by, in this map</dt>

@@ -16,7 +16,8 @@ const Node = z.object({
   oa: z.url().optional(), // open-access PDF or landing page
   ab: z.string().optional(), // abstract
   cl: z.number().int().optional(), // cluster id (milestone 7)
-  pr: z.number().optional(), // in-map influence score (milestone 7)
+  pr: z.number().optional(), // in-map influence (PageRank), 0..1 with 1 = most influential
+  ro: z.enum(['f', 'b', 'r']).optional(), // key-paper role: foundational, bridge, recent and rising
   px: z.number().optional(), // layout position, computed at build time
   py: z.number().optional(),
 })

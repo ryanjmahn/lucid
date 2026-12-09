@@ -19,6 +19,7 @@ A map is one JSON file in `public/maps/<id>.json`. The source of truth is [`src/
 | `id` | string | Lowercase letters, digits and `-`. Same as the file name. |
 | `title` | string | Shown in the gallery and page header. |
 | `seed` | `{ kind, q }` | What the map was built from. `kind` is `"work"` (one paper) or `"topic"`. `q` is the paper id, DOI, title or topic query. |
+| `seeds` | string[] | Optional. Ids of the nodes the map was grown from, so the UI can highlight them. |
 | `built` | ISO 8601 date-time | When the map was generated. |
 | `source` | `"openalex"` or `"sample"` | Where the data came from. `"sample"` is hand-made data for development only. |
 

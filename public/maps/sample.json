@@ -4,6 +4,7 @@
     "id": "sample",
     "title": "Sample: from word vectors to transformers",
     "seed": { "kind": "work", "q": "Attention Is All You Need" },
+    "seeds": ["S05"],
     "built": "2026-12-09T00:00:00Z",
     "source": "sample"
   },

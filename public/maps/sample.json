@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "meta": {
+    "id": "sample",
+    "title": "Sample: from word vectors to transformers",
+    "seed": { "kind": "work", "q": "Attention Is All You Need" },
+    "built": "2026-12-09T00:00:00Z",
+    "source": "sample"
+  },
+  "nodes": [
+    { "id": "S01", "t": "Efficient Estimation of Word Representations in Vector Space", "a": ["Tomas Mikolov"], "y": 2013, "ve": "ICLR Workshop", "c": 30000, "doi": "10.48550/arXiv.1301.3781", "cl": 0 },
+    { "id": "S02", "t": "Sequence to Sequence Learning with Neural Networks", "a": ["Ilya Sutskever"], "y": 2014, "ve": "NeurIPS", "c": 25000, "doi": "10.48550/arXiv.1409.3215", "cl": 0 },
+    { "id": "S03", "t": "Neural Machine Translation by Jointly Learning to Align and Translate", "a": ["Dzmitry Bahdanau"], "y": 2015, "ve": "ICLR", "c": 30000, "doi": "10.48550/arXiv.1409.0473", "cl": 0 },
+    { "id": "S04", "t": "Deep Residual Learning for Image Recognition", "a": ["Kaiming He"], "y": 2016, "ve": "CVPR", "c": 200000, "doi": "10.48550/arXiv.1512.03385", "cl": 1 },
+    { "id": "S05", "t": "Attention Is All You Need", "a": ["Ashish Vaswani"], "y": 2017, "ve": "NeurIPS", "c": 150000, "doi": "10.48550/arXiv.1706.03762", "oa": "https://arxiv.org/pdf/1706.03762", "cl": 0 },
+    { "id": "S06", "t": "Deep Contextualized Word Representations", "a": ["Matthew E. Peters"], "y": 2018, "ve": "NAACL", "c": 15000, "doi": "10.48550/arXiv.1802.05365", "cl": 0 },
+    { "id": "S07", "t": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", "a": ["Jacob Devlin"], "y": 2019, "ve": "NAACL", "c": 100000, "doi": "10.48550/arXiv.1810.04805", "oa": "https://arxiv.org/pdf/1810.04805", "cl": 0 },
+    { "id": "S08", "t": "RoBERTa: A Robustly Optimized BERT Pretraining Approach", "a": ["Yinhan Liu"], "y": 2019, "ve": "arXiv", "c": 20000, "doi": "10.48550/arXiv.1907.11692", "cl": 0 },
+    { "id": "S09", "t": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer", "a": ["Colin Raffel"], "y": 2020, "ve": "JMLR", "c": 20000, "doi": "10.48550/arXiv.1910.10683", "cl": 0 },
+    { "id": "S10", "t": "Language Models are Few-Shot Learners", "a": ["Tom B. Brown"], "y": 2020, "ve": "NeurIPS", "c": 40000, "doi": "10.48550/arXiv.2005.14165", "cl": 0 },
+    { "id": "S11", "t": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale", "a": ["Alexey Dosovitskiy"], "y": 2021, "ve": "ICLR", "c": 50000, "doi": "10.48550/arXiv.2010.11929", "cl": 1 },
+    { "id": "S12", "t": "Learning Transferable Visual Models From Natural Language Supervision", "a": ["Alec Radford"], "y": 2021, "ve": "ICML", "c": 30000, "doi": "10.48550/arXiv.2103.00020", "cl": 1 }
+  ],
+  "edges": [
+    { "s": "S02", "t": "S01" },
+    { "s": "S03", "t": "S02" },
+    { "s": "S05", "t": "S02" },
+    { "s": "S05", "t": "S03" },
+    { "s": "S05", "t": "S04" },
+    { "s": "S06", "t": "S01" },
+    { "s": "S07", "t": "S05" },
+    { "s": "S07", "t": "S06" },
+    { "s": "S08", "t": "S07" },
+    { "s": "S08", "t": "S05" },
+    { "s": "S09", "t": "S05" },
+    { "s": "S09", "t": "S07" },
+    { "s": "S09", "t": "S08" },
+    { "s": "S10", "t": "S05" },
+    { "s": "S10", "t": "S07" },
+    { "s": "S10", "t": "S09" },
+    { "s": "S11", "t": "S05" },
+    { "s": "S11", "t": "S04" },
+    { "s": "S11", "t": "S07" },
+    { "s": "S12", "t": "S11" },
+    { "s": "S12", "t": "S04" },
+    { "s": "S12", "t": "S05" }
+  ],
+  "clusters": [
+    { "id": 0, "l": "Language models" },
+    { "id": 1, "l": "Vision" }
+  ]
+}

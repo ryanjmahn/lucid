@@ -37,6 +37,7 @@ export const MapSchema = z
       id: z.string().regex(/^[a-z0-9-]+$/), // also the file name: public/maps/<id>.json
       title: z.string(),
       seed: z.object({ kind: z.enum(['work', 'topic']), q: z.string() }),
+      seeds: z.array(z.string()).optional(), // node ids the map was grown from
       built: z.iso.datetime(),
       source: z.enum(['openalex', 'sample']),
     }),

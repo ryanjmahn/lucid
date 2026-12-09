@@ -30,13 +30,16 @@ const Cluster = z.object({
   sm: z.string().optional(), // summary (AI-generated, v1)
 })
 
+const MapId = z.string().regex(/^[a-z0-9-]+$/) // also the file name: public/maps/<id>.json
+export const Seed = z.object({ kind: z.enum(['work', 'topic']), q: z.string().min(1) })
+
 export const MapSchema = z
   .object({
     v: z.literal(SCHEMA_VERSION),
     meta: z.object({
-      id: z.string().regex(/^[a-z0-9-]+$/), // also the file name: public/maps/<id>.json
+      id: MapId,
       title: z.string(),
-      seed: z.object({ kind: z.enum(['work', 'topic']), q: z.string() }),
+      seed: Seed,
       seeds: z.array(z.string()).optional(), // node ids the map was grown from
       built: z.iso.datetime(),
       source: z.enum(['openalex', 'sample']),
@@ -72,3 +75,25 @@ export function parseMap(json: unknown): LucidMap {
   if (!r.success) throw new Error(`Invalid map file:\n${z.prettifyError(r.error)}`)
   return r.data
 }
+
+/** public/maps/index.json: the list of prebuilt maps, for the gallery. */
+export const MapIndexSchema = z.array(
+  z.object({
+    id: MapId,
+    title: z.string(),
+    built: z.iso.datetime(),
+    n: z.number().int(), // papers
+    e: z.number().int(), // citations
+  }),
+)
+export type MapIndex = z.infer<typeof MapIndexSchema>
+
+/** maps.config.json: which prebuilt maps the build-maps Action generates. */
+export const MapsConfigSchema = z.array(
+  z.object({
+    id: MapId,
+    title: z.string(),
+    seed: Seed,
+    maxNodes: z.number().int().positive().optional(),
+  }),
+)

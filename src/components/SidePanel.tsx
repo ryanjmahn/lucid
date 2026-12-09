@@ -1,0 +1,37 @@
+import type Graph from 'graphology'
+import type { MapNode } from '../data/schema'
+
+type Props = { node: MapNode; graph: Graph; onClose: () => void }
+
+export default function SidePanel({ node, graph, onClose }: Props) {
+  const link = node.oa ?? (node.doi && `https://doi.org/${node.doi}`)
+  return (
+    <aside className="panel" aria-label="Paper details">
+      <button type="button" onClick={onClose} className="close">
+        Close
+      </button>
+      <h2>{node.t}</h2>
+      <p>{node.a.join(', ')}</p>
+      <p className="meta">{[node.y, node.ve].filter(Boolean).join(' · ')}</p>
+      <dl>
+        <dt>Citations (all of OpenAlex)</dt>
+        <dd>{node.c.toLocaleString()}</dd>
+        <dt>Cited by, in this map</dt>
+        <dd>{graph.inDegree(node.id)}</dd>
+        <dt>References, in this map</dt>
+        <dd>{graph.outDegree(node.id)}</dd>
+      </dl>
+      {node.ab && <p className="abstract">{node.ab}</p>}
+      <p className="links">
+        {link && (
+          <a href={link} target="_blank" rel="noreferrer">
+            Read the paper
+          </a>
+        )}
+        <a href={`https://openalex.org/${node.id}`} target="_blank" rel="noreferrer">
+          OpenAlex record
+        </a>
+      </p>
+    </aside>
+  )
+}

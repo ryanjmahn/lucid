@@ -6,6 +6,7 @@
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { buildMap } from '../src/data/buildMap.ts'
+import { layoutMap } from '../src/graph/layout.ts'
 import { createClient } from '../src/data/openalex.ts'
 import { MapIndexSchema, MapsConfigSchema, parseMap, type MapIndex } from '../src/data/schema.ts'
 
@@ -28,14 +29,14 @@ const failed: string[] = []
 for (const entry of todo) {
   console.log(`\n${entry.id}`)
   try {
-    const map = parseMap(
+    const map = layoutMap(parseMap(
       await buildMap(client, entry.seed, {
         id: entry.id,
         title: entry.title,
         maxNodes: entry.maxNodes,
         onProgress: (m) => console.log(`  ${m}`),
       }),
-    )
+    ))
     await writeFile(`${OUT}/${entry.id}.json`, JSON.stringify(map))
     index.set(entry.id, { id: entry.id, title: entry.title, built: map.meta.built, n: map.nodes.length, e: map.edges.length })
     console.log(`  ${map.nodes.length} papers, ${map.edges.length} citations`)

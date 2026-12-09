@@ -17,6 +17,8 @@ const Node = z.object({
   ab: z.string().optional(), // abstract
   cl: z.number().int().optional(), // cluster id (milestone 7)
   pr: z.number().optional(), // in-map influence score (milestone 7)
+  px: z.number().optional(), // layout position, computed at build time
+  py: z.number().optional(),
 })
 
 const Edge = z.object({

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "virtual-cell",
+    "title": "Virtual cell and perturbation modeling",
+    "seed": { "kind": "topic", "q": "single-cell perturbation response prediction" }
+  },
+  {
+    "id": "world-models",
+    "title": "World models",
+    "seed": { "kind": "topic", "q": "world models" }
+  },
+  {
+    "id": "medical-image-segmentation",
+    "title": "Medical image segmentation",
+    "seed": { "kind": "topic", "q": "medical image segmentation" }
+  }
+]

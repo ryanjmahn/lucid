@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "try": "node --env-file-if-exists=.env scripts/try-openalex.ts"
+    "try": "node --env-file-if-exists=.env scripts/try-openalex.ts",
+    "build-maps": "node --env-file-if-exists=.env scripts/build-maps.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

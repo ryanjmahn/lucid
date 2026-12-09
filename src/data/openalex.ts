@@ -76,7 +76,7 @@ export function createClient(opts: ClientOptions = {}) {
         return res.json()
       }
       if (res) {
-        const body = await res.json().catch(() => ({}))
+        const body: any = await res.json().catch(() => ({}))
         const retryable = res.status === 429 || res.status >= 500
         // A spent daily budget will not come back until midnight UTC: fail now.
         if (!retryable || body.reason === 'daily_budget' || attempt >= maxRetries)

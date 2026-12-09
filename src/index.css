@@ -9,3 +9,5 @@ body { margin: 0; }
 main { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
 h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
 p { margin: 0; color: light-dark(#444, #bbb); }
+h2 { font-size: 20px; line-height: 1.25; margin: 32px 0 8px; }
+ul { padding-left: 24px; }

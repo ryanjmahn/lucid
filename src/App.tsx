@@ -34,18 +34,25 @@ function Gallery() {
     <main>
       <h1>Lucid</h1>
       <p>See any research field as a living map.</p>
-      <h2>Prebuilt maps</h2>
       {error && <p role="alert">Could not load the list of maps: {error}</p>}
       {!maps && !error && <p>Loading maps...</p>}
       {maps?.length === 0 && <p>No prebuilt maps yet.</p>}
-      <ul>
-        {maps?.map((m) => (
-          <li key={m.id}>
-            <a href={`#/map/${m.id}`}>{m.title}</a>: {m.n} papers, {m.e} citations. Built{' '}
-            {new Date(m.built).toLocaleDateString()}.
-          </li>
-        ))}
-      </ul>
+      {/* Maps come in config order, so groups appear in the order their first map does. */}
+      {[...new Set(maps?.map((m) => m.g ?? 'Maps'))].map((group) => (
+        <section key={group}>
+          <h2>{group}</h2>
+          <ul>
+            {maps!
+              .filter((m) => (m.g ?? 'Maps') === group)
+              .map((m) => (
+                <li key={m.id}>
+                  <a href={`#/map/${m.id}`}>{m.title}</a>: {m.n} papers, {m.e} citations. Built{' '}
+                  {new Date(m.built).toLocaleDateString()}.
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
     </main>
   )
 }

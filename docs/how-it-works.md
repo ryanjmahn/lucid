@@ -4,11 +4,11 @@ Lucid builds every map the same way, whether it is a prebuilt map made by GitHub
 
 ## Steps
 
-1. **Seeds.** For a paper, the seed is that paper. For a topic, the seeds are the top 10 search results on OpenAlex.
+1. **Seeds.** For a paper, the seed is that paper. For a hand-picked list, the seeds are those papers. For a topic, the seeds are the top 10 search results on OpenAlex. Hand-picked lists make the sharpest maps; the World models maps are built that way.
 2. **Expand.** For each seed, Lucid fetches every paper it cites, plus the 200 most-cited papers that cite it.
 3. **Add foundations.** Some papers are cited by many papers in the map but are not in it yet, usually older work the whole field builds on. Any paper cited by at least two papers in the map is added.
 4. **Merge duplicates.** OpenAlex sometimes holds one paper twice, for example a preprint and its published version. Records with the same title (30 characters or longer, ignoring case and punctuation) are merged into the most-cited one, and their citations are combined.
-5. **Rank and trim.** Each paper is scored by how many links it has to other papers in the map. Global citation counts only break ties, so a paper that is central to this field outranks one that is famous elsewhere. The seeds are always kept; the rest are trimmed to the 500 best (adjustable). Papers left with no links after trimming are dropped.
+5. **Rank and trim.** Each paper is scored by how many links it has to other papers in the map. Papers that all of science cites (Adam, ResNet) would win that everywhere, so a paper's score is scaled down when its links in the map are fewer than 3% of its global citations. Field papers, and papers that cite into the field, are not affected. Global citation counts only break ties. The seeds are always kept; the rest are trimmed to the 500 best (adjustable). Papers left with no links after trimming are dropped.
 
 Edges are citations between papers that are both in the map: "A cites B."
 
@@ -18,7 +18,7 @@ These run once when a map is built, so the map opens instantly.
 
 1. **Groups.** The Louvain method splits the map into communities: sets of papers that cite each other more than they cite the rest. Up to 8 of the largest become named groups (one per color); groups under 2% of the map are folded into "Other". The random seed is fixed, so rebuilding a map gives the same groups.
 2. **Group labels.** Each group is named by the two title terms (words or word pairs) that are most common in its titles and rarest in the rest of the map. Words the whole map shares, like the field's own name, don't count. Labels come from title words alone, so some are vague; AI-written summaries come later.
-3. **Influence.** PageRank runs on the citation links: a paper ranks high when papers that rank high cite it. Scores are scaled so the top paper is 1. Papers are drawn bigger the more influential they are in this map.
+3. **Influence.** PageRank runs on the citation links: a paper ranks high when papers that rank high cite it. The same 3% discount as in step 5 applies, so field-wide staples don't top the list. Scores are scaled so the top paper is 1. Papers are drawn bigger the more influential they are in this map.
 4. **Roles.** About 3% of papers get each role, and a paper gets at most one:
    - **Foundational:** the highest influence.
    - **Bridges:** at least 10 links, spread as evenly as possible across groups.

@@ -1,6 +1,15 @@
 import { createClient, toLookupId, type Work } from './openalex.ts'
 import { SCHEMA_VERSION, type LucidMap, type MapNode } from './schema.ts'
 
+/**
+ * How much a paper belongs to this field rather than to all of science, 0..1. Papers everyone cites
+ * (Adam, ResNet) link to everything and would crowd out the field's own work. If its links inside
+ * the map (citing or cited) are fewer than `share` of its global citations, its weight shrinks in
+ * proportion. Papers that cite into the field, or that the field cites heavily, get 1.
+ */
+export const fieldWeight = (linksHere: number, citations: number, share = 0.03) =>
+  Math.min(1, (linksHere + 1) / (citations * share + 1))
+
 export type Client = Pick<ReturnType<typeof createClient>, 'getWork' | 'getWorks' | 'citing' | 'search'>
 
 export interface BuildOptions {
@@ -17,7 +26,7 @@ export interface BuildOptions {
  * 1. seeds: the paper, or the top search results for a topic
  * 2. expand: papers the seeds cite, and the most-cited papers citing them
  * 3. co-cited: papers that many of those cite but that are not in the map yet
- * 4. merge duplicate records, rank by links inside the map, trim to maxNodes
+ * 4. merge duplicate records, rank by links inside the map (field-wide staples count less), trim to maxNodes
  */
 export async function buildMap(
   client: Client,
@@ -31,6 +40,7 @@ export async function buildMap(
   onProgress('Finding seed papers')
   let seeds: Work[]
   if (seed.kind === 'topic') seeds = await client.search(seed.q, topicSeeds)
+  else if (seed.kind === 'works') seeds = await Promise.all(seed.q.map((q) => client.getWork(toLookupId(q) ?? q)))
   else {
     const id = toLookupId(seed.q) ?? (await client.search(seed.q, 1))[0]?.id
     seeds = id ? [await client.getWork(id)] : []
@@ -69,11 +79,12 @@ export async function buildMap(
 
   const degree = new Map<string, number>()
   for (const k of edgeKeys) for (const id of k.split('>')) degree.set(id, (degree.get(id) ?? 0) + 1)
+  const score = (w: Work) => degree.get(w.id)! * fieldWeight(degree.get(w.id)!, w.citations)
 
   const seedIds = new Set(seeds.map((s) => canon(s.id)))
   const ranked = works
     .filter((w) => !seedIds.has(w.id) && degree.has(w.id))
-    .sort((a, b) => degree.get(b.id)! - degree.get(a.id)! || b.citations - a.citations)
+    .sort((a, b) => score(b) - score(a) || b.citations - a.citations)
   const kept = new Set([...seedIds, ...ranked.slice(0, Math.max(0, maxNodes - seedIds.size)).map((w) => w.id)])
 
   const edges = [...edgeKeys]
@@ -87,8 +98,8 @@ export async function buildMap(
   return {
     v: SCHEMA_VERSION,
     meta: {
-      id: opts.id ?? slug(seed.q),
-      title: opts.title ?? (seed.kind === 'work' ? seeds[0].title : seed.q),
+      id: opts.id ?? slug(seed.kind === 'works' ? seeds[0].title : seed.q),
+      title: opts.title ?? (seed.kind === 'topic' ? seed.q : seeds[0].title),
       seed,
       seeds: [...seedIds],
       built: new Date().toISOString(),

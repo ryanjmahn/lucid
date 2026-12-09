@@ -39,7 +39,7 @@ for (const entry of todo) {
       }),
     )))
     await writeFile(`${OUT}/${entry.id}.json`, JSON.stringify(map))
-    index.set(entry.id, { id: entry.id, title: entry.title, built: map.meta.built, n: map.nodes.length, e: map.edges.length })
+    index.set(entry.id, { id: entry.id, title: entry.title, built: map.meta.built, n: map.nodes.length, e: map.edges.length, g: entry.group })
     console.log(`  ${map.nodes.length} papers, ${map.edges.length} citations`)
   } catch (e) {
     // Keep going: one bad map should not block the others.
@@ -49,7 +49,10 @@ for (const entry of todo) {
 }
 
 // List maps in config order; maps removed from the config drop out of the gallery.
-const list = config.flatMap((m) => index.get(m.id) ?? [])
+const list = config.flatMap((m) => {
+  const e = index.get(m.id)
+  return e ? [{ ...e, g: m.group }] : []
+})
 await writeFile(indexPath, JSON.stringify(list, null, 2) + '\n')
 
 const { requests, costUsd, remainingUsd } = client.usage

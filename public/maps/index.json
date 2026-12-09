@@ -1,37 +1,66 @@
 [
   {
-    "id": "virtual-cell",
-    "title": "Virtual cell and perturbation modeling",
-    "built": "2026-12-09T09:52:29.108Z",
-    "n": 500,
-    "e": 10688
-  },
-  {
     "id": "world-models",
     "title": "World models",
-    "built": "2026-12-09T09:53:09.972Z",
+    "built": "2026-12-09T12:46:47.438Z",
     "n": 500,
-    "e": 12872
+    "e": 12948,
+    "g": "World models"
+  },
+  {
+    "id": "world-models-rl",
+    "title": "World models for reinforcement learning",
+    "built": "2026-12-09T12:46:51.552Z",
+    "n": 500,
+    "e": 12109,
+    "g": "World models"
+  },
+  {
+    "id": "world-models-video",
+    "title": "Video and interactive world models",
+    "built": "2026-12-09T12:46:55.442Z",
+    "n": 500,
+    "e": 14239,
+    "g": "World models"
+  },
+  {
+    "id": "world-models-jepa",
+    "title": "JEPA and predictive world models",
+    "built": "2026-12-09T12:46:58.247Z",
+    "n": 500,
+    "e": 10955,
+    "g": "World models"
+  },
+  {
+    "id": "virtual-cell",
+    "title": "Virtual cell and perturbation modeling",
+    "built": "2026-12-09T12:47:22.928Z",
+    "n": 500,
+    "e": 10048,
+    "g": "More fields"
   },
   {
     "id": "medical-image-segmentation",
     "title": "Medical image segmentation",
-    "built": "2026-12-09T09:53:54.305Z",
+    "built": "2026-12-09T12:48:10.196Z",
     "n": 500,
-    "e": 10994
+    "e": 9783,
+    "g": "More fields"
   },
   {
     "id": "kras-drug-discovery",
     "title": "KRAS drug discovery",
-    "built": "2026-12-09T12:20:30.729Z",
-    "n": 499,
-    "e": 12033
+    "built": "2026-12-09T12:48:48.010Z",
+    "n": 500,
+    "e": 12045,
+    "g": "More fields"
   },
   {
     "id": "llm-evaluation",
     "title": "LLM evaluation and benchmark contamination",
-    "built": "2026-12-09T12:20:56.005Z",
+    "built": "2026-12-09T12:49:18.468Z",
     "n": 500,
-    "e": 12766
+    "e": 11663,
+    "g": "More fields"
   }
 ]

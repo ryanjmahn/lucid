@@ -34,7 +34,11 @@ const Cluster = z.object({
 })
 
 const MapId = z.string().regex(/^[a-z0-9-]+$/) // also the file name: public/maps/<id>.json
-export const Seed = z.object({ kind: z.enum(['work', 'topic']), q: z.string().min(1) })
+export const Seed = z.union([
+  z.object({ kind: z.enum(['work', 'topic']), q: z.string().min(1) }),
+  // Hand-picked papers (OpenAlex ids, DOIs or arXiv ids): sharper than a topic search for a field you know.
+  z.object({ kind: z.literal('works'), q: z.array(z.string().min(1)).min(1) }),
+])
 
 export const MapSchema = z
   .object({
@@ -87,6 +91,7 @@ export const MapIndexSchema = z.array(
     built: z.iso.datetime(),
     n: z.number().int(), // papers
     e: z.number().int(), // citations
+    g: z.string().optional(), // gallery group, e.g. "World models"
   }),
 )
 export type MapIndex = z.infer<typeof MapIndexSchema>
@@ -98,5 +103,6 @@ export const MapsConfigSchema = z.array(
     title: z.string(),
     seed: Seed,
     maxNodes: z.number().int().positive().optional(),
+    group: z.string().optional(), // gallery group: maps sharing one are listed together, first group first
   }),
 )

@@ -50,8 +50,10 @@ describe('buildMap', () => {
 
   it('trims to maxNodes by links inside the map, always keeping seeds', async () => {
     const map = await buildMap(fakeClient(field, ['S']), { kind: 'work', q: 'x' }, { maxNodes: 3 })
-    // Links inside the pool: C1 3; R1, C2, F 2 each (F wins on citations); R2 1. X never enters the pool.
-    const kept = ['C1', 'F', 'S']
+    // Links inside the pool: C1 3; R1, C2, F 2 each; R2 1. X never enters the pool.
+    // F has 2 links but 999 citations: under 3% of them are here, so it ranks last.
+    // R1 and C2 tie at 2; C2 wins on citations.
+    const kept = ['C1', 'C2', 'S']
     expect(map.nodes.map((n) => n.id).sort()).toEqual(kept)
     expect(map.edges.every((e) => kept.includes(e.s) && kept.includes(e.t))).toBe(true)
   })
@@ -70,6 +72,20 @@ describe('buildMap', () => {
     // P2's citation of R now belongs to P1.
     expect(map.edges).toEqual(expect.arrayContaining([{ s: 'S', t: 'P1' }, { s: 'S', t: 'R' }, { s: 'P1', t: 'R' }]))
     expect(map.edges).toHaveLength(3)
+  })
+
+  it('starts from a hand-picked list of papers', async () => {
+    const map = await buildMap(fakeClient(field), { kind: 'works', q: ['S', 'C1'] })
+    expect(map.meta.seeds).toEqual(['S', 'C1'])
+    expect(map.meta.title).toBe('Paper S')
+  })
+
+  it('ranks a famous paper that is barely cited here below a field paper', async () => {
+    // Both are cited by A and B; G is cited 100k times elsewhere, L only by this field.
+    const pool = [work('S', [], 0), work('A', ['S', 'G', 'L']), work('B', ['S', 'G', 'L']), work('G', [], 100_000), work('L', [], 30)]
+    const map = await buildMap(fakeClient(pool, ['S']), { kind: 'work', q: 'S' }, { maxNodes: 4 })
+    expect(map.nodes.map((n) => n.id)).toContain('L')
+    expect(map.nodes.map((n) => n.id)).not.toContain('G')
   })
 
   it('fails clearly when nothing is found', async () => {

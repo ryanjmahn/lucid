@@ -1,7 +1,10 @@
 [
-  { "id": "virtual-cell", "title": "Virtual cell and perturbation modeling", "seed": {"kind": "topic", "q": "single-cell perturbation response prediction"} },
-  { "id": "world-models", "title": "World models", "seed": {"kind": "topic", "q": "world models"} },
-  { "id": "medical-image-segmentation", "title": "Medical image segmentation", "seed": {"kind": "topic", "q": "medical image segmentation"} },
-  { "id": "kras-drug-discovery", "title": "KRAS drug discovery", "seed": {"kind": "topic", "q": "KRAS inhibitor"} },
-  { "id": "llm-evaluation", "title": "LLM evaluation and benchmark contamination", "seed": {"kind": "topic", "q": "large language model benchmark contamination"} }
+  {"id": "world-models", "title": "World models", "seed": {"kind": "works", "q": ["1803.10122", "1809.01999", "1811.04551", "1912.01603", "2010.02193", "2301.04104", "1911.08265", "2209.00588", "2405.12399", "2203.04955", "2310.16828", "2206.14176", "2402.15391", "2309.17080", "2310.06114", "2408.14837", "2501.03575", "2301.08243", "2404.08471", "2506.09985"]}, "group": "World models"},
+  {"id": "world-models-rl", "title": "World models for reinforcement learning", "seed": {"kind": "works", "q": ["1803.10122", "1809.01999", "1811.04551", "1912.01603", "2010.02193", "2301.04104", "1911.08265", "2209.00588", "2405.12399", "2203.04955", "2310.16828", "2206.14176"]}, "group": "World models"},
+  {"id": "world-models-video", "title": "Video and interactive world models", "seed": {"kind": "works", "q": ["2402.15391", "2309.17080", "2310.06114", "2408.14837", "2501.03575", "2405.12399"]}, "group": "World models"},
+  {"id": "world-models-jepa", "title": "JEPA and predictive world models", "seed": {"kind": "works", "q": ["2301.08243", "2404.08471", "2506.09985"]}, "group": "World models"},
+  {"id": "virtual-cell", "title": "Virtual cell and perturbation modeling", "seed": {"kind": "topic", "q": "single-cell perturbation response prediction"}, "group": "More fields"},
+  {"id": "medical-image-segmentation", "title": "Medical image segmentation", "seed": {"kind": "topic", "q": "medical image segmentation"}, "group": "More fields"},
+  {"id": "kras-drug-discovery", "title": "KRAS drug discovery", "seed": {"kind": "topic", "q": "KRAS inhibitor"}, "group": "More fields"},
+  {"id": "llm-evaluation", "title": "LLM evaluation and benchmark contamination", "seed": {"kind": "topic", "q": "large language model benchmark contamination"}, "group": "More fields"}
 ]

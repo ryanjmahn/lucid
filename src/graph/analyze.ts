@@ -1,5 +1,6 @@
 import louvainImport from 'graphology-communities-louvain'
 import pagerankImport from 'graphology-metrics/centrality/pagerank.js'
+import { fieldWeight } from '../data/buildMap.ts'
 import type { LucidMap, MapNode } from '../data/schema.ts'
 import { toGraph } from './toGraph.ts'
 
@@ -49,7 +50,9 @@ export function analyzeMap(map: LucidMap): LucidMap {
   if (map.nodes.some((nd) => !cl.has(nd.id))) clusters.push({ id: other, l: 'Other' })
 
   // Edges point citing -> cited, so PageRank flows credit to papers the map builds on.
-  const raw = pagerank(graph, { getEdgeWeight: null })
+  const rank = pagerank(graph, { getEdgeWeight: null })
+  // Same discount as the build's trim: being cited by this map matters, being cited by all of science doesn't.
+  const raw = Object.fromEntries(map.nodes.map((nd) => [nd.id, rank[nd.id] * fieldWeight(graph.degree(nd.id), nd.c)]))
   const maxPr = Math.max(...Object.values(raw))
   const pr = (id: string) => Math.round((raw[id] / maxPr) * 1000) / 1000 // 0..1, 1 = most influential
 

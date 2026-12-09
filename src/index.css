@@ -1,0 +1,11 @@
+/* Placeholder styles for v0. Real design tokens arrive in milestone 13. */
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: light-dark(#111, #eee);
+  background: light-dark(#fff, #0b0b0c);
+}
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
+p { margin: 0; color: light-dark(#444, #bbb); }
